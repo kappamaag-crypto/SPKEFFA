@@ -34,6 +34,21 @@ if any(s not in script for s in ("111090540", "webvisor:false", "url: location.o
     raise SystemExit("The site's counter changed; review its URL and session settings.")
 if template.count("</head>") != 1 or template.count("<body>") != 1:
     raise SystemExit("The calculator entry page has an unexpected structure.")
+# Reuse the public site's header and menu. Keep the calculator's standalone header
+# in Calcul, and isolate its similarly named contact styles in the site export.
+header = re.search(r"<header\b.*?</header>", source, re.S)
+standalone = re.compile(r'<header class="site-header">.*?</header>', re.S)
+if not header or len(standalone.findall(template)) != 1:
+    raise SystemExit("Could not locate the site or standalone PTM header.")
+site_header = header.group().replace('class="header"', 'class="header ptm-site-header no-print"', 1)
+template = standalone.sub(lambda _: site_header, template)
+template = template.replace("</body>", '<script src="/js/nav.js?v=ptm-header-1" data-header-only></script></body>', 1)
+style = assets["style.css"].decode("utf-8")
+style = re.sub(r"\.(header-(?:contacts|messengers|phone)|msg-(?:btn|wa|tg|max))\b",
+               r".standalone-\1", style)
+assets["style.css"] = style.encode("utf-8")
+template = template.replace('href="style.css"', 'href="style.css?v=site-header-1"', 1)
+template = template.replace("</head>", '<link rel="stylesheet" href="/css/site-header.css">\n</head>', 1)
 template = template.replace("</head>", "\n" + script + "\n</head>", 1)
 template = template.replace("<body>", "<body>\n" + pixel.group(1) + "\n", 1)
 assets["index.html"] = template.encode("utf-8")

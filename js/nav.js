@@ -2,6 +2,7 @@
  * Единое меню, футер, мессенджеры, нормализация кнопок и BreadcrumbList JSON-LD.
  */
 (function () {
+  var headerOnly = document.currentScript?.hasAttribute("data-header-only");
   var PHONE = '79829059348';
   var PHONE_DISPLAY = '+7 (982) 905-93-48';
 
@@ -237,6 +238,7 @@
   function init() {
     ensureStyles();
     ensureNav();
+    if (headerOnly) return;
     ensureFooter();
     normalizeDocButtons();
     wrapSpecTables();
