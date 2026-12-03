@@ -22,6 +22,12 @@ with sync_playwright() as pw:
         assert typ.locator("option").count() >= 5
         assert std.locator("option").count() > 1
         expect(mark).to_have_value("18М")
+        search = panel.get_by_label("Поиск размера")
+        for query, expected in (("18M", "18М"), ("18м", "18М"), ("20C", "20С"), ("20с", "20С")):
+            search.fill(query)
+            expect(mark).to_have_value(expected, timeout=1000)
+        search.fill("18M")
+        search.fill("")
         value = panel.locator("[data-ptm-value]")
         perimeter = panel.locator("[data-ptm-perimeter]")
         expect(value).to_have_text("4,902")
@@ -49,6 +55,9 @@ with sync_playwright() as pw:
         typ.select_option("angle")
         std.select_option("DIN EN 10056-1:1998")
         mark.select_option("20 x 20 x 3")
+        for query in ("20х20х3", "20Х20Х3", "20x20x3", "20X20X3", "20×20×3"):
+            search.fill(query)
+            expect(mark).to_have_value("20 x 20 x 3")
         expect(value).to_have_text("—")
         manual = panel.get_by_label("Периметр по чертежу, мм")
         expect(manual).to_be_visible()

@@ -36,7 +36,15 @@
   };
   const number = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
   const sort = new Intl.Collator("ru", { numeric: true });
-  const normalize = value => value.toLocaleLowerCase("ru").replace(/\s/g,"").replace(/[×х]/g,"x");
+  const PROFILE_SEARCH_EQUIVALENTS = {
+    а: 'a', в: 'b', е: 'e', к: 'k', м: 'm', н: 'h', о: 'o',
+    р: 'p', с: 'c', т: 't', у: 'y', х: 'x', '×': 'x'
+  };
+  function normalizeProfileSearch(value) {
+    return value.toLocaleLowerCase('ru').replace(/\s/g, '').replace(
+      /[авекмнорстух×]/g, character => PROFILE_SEARCH_EQUIVALENTS[character]
+    );
+  }
   const panel = document.getElementById("ptm-mini");
   const geometry = globalThis.ptmMiniGeometry;
   if (!panel || !geometry) return;
@@ -94,7 +102,8 @@
   }
 
   function selectSize(preferred) {
-    profiles = catalog.types[type.value][standard.value].filter(([name]) => normalize(name).includes(normalize(search.value)));
+    const term = normalizeProfileSearch(search.value);
+    profiles = catalog.types[type.value][standard.value].filter(([name]) => normalizeProfileSearch(name).includes(term));
     options(mark, profiles.map(x => x[0]), preferred);
     current = profiles.find(row => row[0] === mark.value);
     selectProfile();
