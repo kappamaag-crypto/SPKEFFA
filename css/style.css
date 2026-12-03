@@ -251,3 +251,27 @@ a { color: inherit; text-decoration: none; }
     gap: 24px;
   }
 }
+
+/* Give controls and data more room without moving the surrounding copy. */
+@media (max-width: 639px) {
+  .section > .container > .products-grid,
+  .calc-tools-container > .ptm-mini,
+  .calc-tools-container > .calc-grid,
+  .table-wrap {
+    margin-inline: -4px;
+  }
+}
+
+@media (min-width: 608px) and (max-width: 1023px) {
+  .products-grid:has(> .product-card:nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 650px) and (max-width: 1023px) {
+  .calc-tools-container > .calc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
