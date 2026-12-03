@@ -26,3 +26,5 @@ jobs:
         run: node --test scripts/test_contact_links.cjs
       - name: Check PTM catalog coverage and perimeter invariants
         run: node --test scripts/test_ptm_mini_catalog.cjs
+      - name: Check PTM manual geometry and sheet modes
+        run: node --test scripts/test_ptm_mini_geometry.cjs

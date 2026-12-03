@@ -3,7 +3,7 @@
 
   const labels = {
     i: "Двутавр", u: "Швеллер", angle: "Уголок", rhs: "Профильная труба",
-    pipe: "Круглая труба", solid: "Круглая сталь"
+    pipe: "Круглая труба", solid: "Круглая сталь", plate: "Лист / полоса", custom: "Произвольное сечение"
   };
   // Schematic paths only. Lengths are supplied by the catalog, never measured from SVG.
   const outlines = {
@@ -19,47 +19,97 @@
       "M59 140H151", "M58 26Q50 27 50 36V130Q50 139 58 140"]],
     pipe: ["M105 23A60 60 0 1 1 104.99 23Z M105 43A40 40 0 1 1 104.99 43Z", [
       "M105 23A60 60 0 1 1 104.99 23Z"]],
-    solid: ["M105 23A60 60 0 1 1 104.99 23Z", ["M105 23A60 60 0 1 1 104.99 23Z"]]
+    solid: ["M105 23A60 60 0 1 1 104.99 23Z", ["M105 23A60 60 0 1 1 104.99 23Z"]],
+    plate: ["M36 72H174V94H36Z", ["M36 72H174", "M36 94H174"]]
   };
   const names = { top: "Верхняя", right: "Правая", bottom: "Нижняя", left: "Левая", outer: "Весь наружный контур" };
   const faces = ["top", "right", "bottom", "left"];
+  const configs = {
+    i: ["h","b","tw","tf","r"], u: ["h","b","tw","tf","r","r2"],
+    angle: ["h","b","t","r","r2"], rhs: ["h","b","t","r"],
+    pipe: ["d","t"], solid: ["d"], plate: ["thickness"], custom: ["area","perimeter"]
+  };
+  const fieldLabels = {
+    h: "Высота h, мм", b: "Ширина b, мм", tw: "Толщина стенки tw, мм", tf: "Толщина полки tf, мм",
+    t: "Толщина t, мм", d: "Наружный диаметр d, мм", r: "Радиус R, мм", r2: "Радиус кромки r, мм",
+    thickness: "Толщина листа, мм", area: "Площадь сечения, см²", perimeter: "Обогреваемый периметр, мм"
+  };
   const number = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
   const sort = new Intl.Collator("ru", { numeric: true });
   const normalize = value => value.toLocaleLowerCase("ru").replace(/\s/g,"").replace(/[×х]/g,"x");
   const panel = document.getElementById("ptm-mini");
-  if (!panel) return;
+  const geometry = globalThis.ptmMiniGeometry;
+  if (!panel || !geometry) return;
   const find = id => panel.querySelector("[data-ptm-" + id + "]");
   const type = find("type"), standard = find("standard"), mark = find("size"), search = find("search");
   const area = find("area"), value = find("value"), perimeter = find("perimeter"), status = find("status");
   const manual = find("manual"), reference = find("reference"), silhouette = find("silhouette"), paths = find("paths");
-  const controls = panel.querySelector(".ptm-controls");
-  const layout = panel.querySelector(".ptm-layout");
-  const loadStatus = find("load");
-  let catalog, profiles = [], active, current, refInUse = false;
+  const controls = panel.querySelector(".ptm-controls"), layout = panel.querySelector(".ptm-layout");
+  const diagram = panel.querySelector(".ptm-sketch"), loadStatus = find("load"), mode = find("mode"), fields = find("fields");
+  let catalog, profiles = [], active, current, refInUse = false, byDimensions = false;
 
   function options(select, values, preferred, text = x => x) {
     select.replaceChildren(...values.map(x => new Option(text(x), x, false, x === preferred)));
     select.disabled = !values.length;
     if (!values.length) select.add(new Option("Нет совпадений", ""));
   }
-  function selectType(preferred) {
-    options(standard, Object.keys(catalog.types[type.value]).sort(sort.compare), preferred);
+  function selectType() {
+    const shape = type.value;
+    const special = shape === "plate" || shape === "custom";
+    const fromCatalog = !special && !byDimensions && !!catalog?.types[shape];
+    mode.hidden = special || !catalog;
+    mode.textContent = fromCatalog ? "Ручной ввод" : "Выбрать из сортамента";
+    for (const element of [standard,mark,search]) element.closest("label").hidden = !fromCatalog;
+    fields.hidden = fromCatalog;
+    area.closest("dl > div").hidden = shape === "plate";
+    perimeter.closest("dl > div").hidden = shape === "plate";
+    layout.dataset.mode = special ? shape : (fromCatalog ? "catalog" : "dimensions");
     search.value = "";
+    if (fromCatalog) {
+      options(standard, Object.keys(catalog.types[shape]).sort(sort.compare), shape === "i" ? "ГОСТ 19425-74" : "");
+      selectSize(shape === "i" ? "18М" : "");
+    } else {
+      fields.replaceChildren();
+      for (const key of configs[shape]) {
+        const label = document.createElement("label");
+        label.textContent = key === "b" && (shape === "u" || shape === "i") ? "Ширина полки b, мм" : fieldLabels[key];
+        const input = document.createElement("input");
+        input.type = "number";
+        input.step = "any";
+        input.min = "0";
+        input.inputMode = "decimal";
+        input.dataset.dim = key;
+        label.append(input);
+        fields.append(label);
+      }
+      const help = document.createElement("p");
+      help.className = "ptm-hint";
+      if (shape === "plate") help.textContent = "Отметьте одну или обе широкие плоскости. Торцы не учитываются.";
+      else if (shape === "custom") help.textContent = "Возьмите площадь сечения и обогреваемый периметр из чертежа.";
+      else if (configs[shape].includes("r")) help.textContent = "Для острых углов укажите радиус 0. Для сечения с уклоном полок введите A и P в «Произвольном сечении».";
+      if (help.textContent) fields.append(help);
+      current = null;
+      selectProfile();
+    }
   }
+
   function selectSize(preferred) {
     profiles = catalog.types[type.value][standard.value].filter(([name]) => normalize(name).includes(normalize(search.value)));
     options(mark, profiles.map(x => x[0]), preferred);
+    current = profiles.find(row => row[0] === mark.value);
     selectProfile();
   }
   function keys() {
+    if (layout.dataset.mode === "plate") return ["top", "bottom"];
+    if (layout.dataset.mode === "dimensions") return ["pipe","solid"].includes(type.value) ? ["outer"] : faces;
     return current?.[3]?.length === 4 ? faces : current?.[3]?.length === 1 ? ["outer"] : [];
   }
   function selectProfile() {
-    current = profiles.find(row => row[0] === mark.value);
-    const [outline, segments] = outlines[type.value];
+    const shape = type.value, available = keys();
+    diagram.hidden = !outlines[shape];
+    const [outline, segments] = outlines[shape] || ["",[]];
     silhouette.setAttribute("d", outline);
-    silhouette.dataset.shape = type.value;
-    const available = keys();
+    silhouette.dataset.shape = shape;
     active = new Set(available);
     manual.value = "";
     refInUse = false;
@@ -80,24 +130,48 @@
       button.type = "button";
       button.dataset.ptmToggle = side;
       button.textContent = names[side];
-      button.setAttribute("aria-label", names[side] + (side === "outer" ? "" : " грань"));
+      button.setAttribute("aria-label", names[side] + (side === "outer" ? "" : shape === "plate" ? " плоскость" : " грань"));
       controls.append(button);
     });
     controls.hidden = !available.length;
     render();
   }
+
   function render() {
-    let a = null, p = null;
-    const available = keys();
-    const manualP = manual.valueAsNumber;
-    if (current) {
+    let a = null, p = null, ptm = null, message = "";
+    const available = keys(), shape = type.value;
+    const calcP = (full, parts) => active.size === available.length ? full :
+      available.reduce((sum, side, i) => sum + (active.has(side) ? parts[i] : 0), 0);
+    const contour = () => !active.size ? "Отметьте обогреваемый контур."
+      : available.length === 1 ? "Обогрев по всему контуру." : "Грани: " + active.size + " из 4.";
+    if (layout.dataset.mode !== "catalog") {
+      const dims = Object.fromEntries([...fields.querySelectorAll("input")].map(x => [x.dataset.dim,x.valueAsNumber]));
+      if (shape === "plate") {
+        ptm = geometry.sheet(dims.thickness,active.size);
+        message = ptm !== null ? "Обогреваемые плоскости: " + active.size + " из 2." :
+          active.size ? "Укажите толщину листа больше нуля." : "Отметьте хотя бы одну плоскость.";
+      } else if (shape === "custom") {
+        a = dims.area > 0 ? dims.area : null;
+        p = dims.perimeter > 0 ? dims.perimeter : null;
+        ptm = geometry.custom(a,p);
+        message = ptm === null ? "Для расчёта нужны A и P больше нуля." : "Расчёт по введённым A и P.";
+      } else {
+        const g = geometry.dimensions(shape,dims);
+        if (g) { a = g.area; p = calcP(g.full,g.parts); ptm = geometry.custom(a,p); }
+        message = g ? contour() : Object.values(dims).some(Number.isNaN) ?
+          "Введите все размеры сечения." : "Проверьте размеры и радиусы: такой контур не строится.";
+      }
+    } else if (current) {
       a = current[1];
       if (available.length) {
-        p = active.size === available.length ? current[2] : available.reduce(
-          (sum, side, i) => sum + (active.has(side) ? current[3][i] : 0), 0);
-      } else if (Number.isFinite(manualP) && manualP > 0) p = manualP;
-    }
-    const ptm = p ? a * 100 / p : null;
+        p = calcP(current[2],current[3]);
+        message = (current[4] && p ? "Справочный контур. " : "") + contour();
+      } else if (manual.valueAsNumber > 0) {
+        p = manual.valueAsNumber;
+        message = refInUse ? "Справочный периметр." : "Периметр введён вручную.";
+      } else message = "Нет разбивки по граням. Введите P по чертежу.";
+      ptm = geometry.custom(a,p);
+    } else message = "Типоразмер не найден.";
     for (const side of available) {
       const pressed = String(active.has(side));
       controls.querySelector('[data-ptm-toggle="' + side + '"]').setAttribute("aria-pressed", pressed);
@@ -106,10 +180,7 @@
     area.textContent = a === null ? "—" : number.format(a);
     perimeter.textContent = p ? number.format(p) : "—";
     value.textContent = ptm === null ? "—" : number.format(ptm);
-    status.textContent = !current ? "Типоразмер не найден."
-      : !available.length ? (p ? (refInUse ? "Справочный периметр." : "Периметр введён вручную.") : "Нет разбивки по граням. Введите P по чертежу.")
-      : !p ? "Отметьте обогреваемый контур."
-      : (current[4] ? "Справочный контур. " : "") + (available.length === 1 ? "Обогрев по всему контуру." : "Грани: " + active.size + " из 4.");
+    status.textContent = message;
   }
 
   panel.addEventListener("click", event => {
@@ -120,24 +191,35 @@
     else active.add(side);
     render();
   });
-  type.addEventListener("change", () => { selectType(); selectSize(); });
+  type.addEventListener("change", selectType);
+  mode.addEventListener("click", () => { byDimensions = !byDimensions; selectType(); });
   standard.addEventListener("change", () => { search.value = ""; selectSize(); });
-  mark.addEventListener("change", selectProfile);
+  mark.addEventListener("change", () => {
+    current = profiles.find(row => row[0] === mark.value);
+    selectProfile();
+  });
   search.addEventListener("input", () => selectSize(mark.value));
+  fields.addEventListener("input", render);
   manual.addEventListener("input", () => { refInUse = false; render(); });
   reference.addEventListener("click", () => { manual.value = current[2]; refInUse = true; render(); });
 
+  function initialize() {
+    options(type, Object.keys(labels), "i", x => labels[x]);
+    selectType();
+    layout.hidden = false;
+  }
   fetch("/data/ptm-mini-catalog.json?v=2").then(response => {
     if (!response.ok) throw new Error("Catalogue unavailable");
     return response.json();
   }).then(data => {
+    if (!data.types) throw new Error("Invalid catalogue");
     catalog = data;
-    options(type, Object.keys(labels).filter(x => Object.hasOwn(catalog.types,x)), "i", x => labels[x]);
-    selectType("ГОСТ 19425-74");
-    selectSize("18М");
-    layout.hidden = false;
+    initialize();
     loadStatus.hidden = true;
   }).catch(() => {
-    loadStatus.textContent = "Не удалось загрузить сортамент. Обновите страницу.";
+    catalog = null;
+    byDimensions = true;
+    initialize();
+    loadStatus.textContent = "Сортамент недоступен. Ручной ввод работает.";
   });
 })();
