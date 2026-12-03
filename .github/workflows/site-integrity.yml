@@ -24,3 +24,5 @@ jobs:
           node-version: '22'
       - name: Test direct contact links and FAQ placement
         run: node --test scripts/test_contact_links.cjs
+      - name: Check PTM catalog coverage and perimeter invariants
+        run: node --test scripts/test_ptm_mini_catalog.cjs

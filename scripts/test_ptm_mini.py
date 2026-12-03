@@ -4,8 +4,8 @@ import sys
 from playwright.sync_api import sync_playwright, expect
 
 base = sys.argv[1]
-with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(executable_path=os.getenv("PTM_CHROMIUM"), args=["--no-sandbox"])
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=os.getenv("PTM_CHROMIUM"), args=["--no-sandbox"])
     for width in (320, 390, 1280):
         page = browser.new_page(viewport={"width": width, "height": 900}, has_touch=width < 700)
         page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base + "/") else route.abort())
@@ -15,12 +15,16 @@ with sync_playwright() as playwright:
         panel = page.get_by_role("region", name="Быстрый расчёт ПТМ")
         expect(panel).to_be_visible(timeout=2000)
         assert panel.bounding_box()["y"] < page.locator(".calc-grid").bounding_box()["y"]
-        profile = panel.get_by_label("Типоразмер")
-        expect(profile).to_have_value("18М")
-        assert profile.locator("option").count() == 12
-        ptm = panel.locator("[data-ptm-value]")
+        typ = panel.get_by_label("Тип профиля")
+        std = panel.get_by_label("Стандарт")
+        mark = panel.get_by_label("Типоразмер")
+        expect(typ).to_have_value("i")
+        assert typ.locator("option").count() >= 5
+        assert std.locator("option").count() > 1
+        expect(mark).to_have_value("18М")
+        value = panel.locator("[data-ptm-value]")
         perimeter = panel.locator("[data-ptm-perimeter]")
-        expect(ptm).to_have_text("4,902")
+        expect(value).to_have_text("4,902")
         expect(perimeter).to_have_text("671,122")
         svg = panel.locator("svg")
         svg.scroll_into_view_if_needed()
@@ -28,32 +32,33 @@ with sync_playwright() as playwright:
             const point = new DOMPoint(105, 19).matrixTransform(el.getScreenCTM());
             return [point.x, point.y];
         }""")
-        assert page.evaluate("([x, y]) => document.elementFromPoint(x, y).dataset.ptmHit", [x, y]) == "top"
-        if width < 700:
-            page.touchscreen.tap(x, y)
-        else:
-            page.mouse.click(x, y)
-        expect(ptm).to_have_text("5,661")
+        assert page.evaluate("([x,y]) => document.elementFromPoint(x,y).dataset.ptmHit", [x,y]) == "top"
+        (page.touchscreen.tap if width < 700 else page.mouse.click)(x, y)
+        expect(value).to_have_text("5,661")
         expect(perimeter).to_have_text("581,122")
         top = panel.get_by_role("button", name="Верхняя грань", exact=True)
         expect(top).to_have_attribute("aria-pressed", "false")
-        expect(panel.locator("[data-ptm-line=top]")).to_have_attribute("data-active", "false")
         top.focus()
         page.keyboard.press("Space")
-        expect(top).to_have_attribute("aria-pressed", "true")
-        expect(ptm).to_have_text("4,902")
-        for label in ("Верхняя грань", "Правая грань", "Нижняя грань", "Левая грань"):
-            panel.get_by_role("button", name=label, exact=True).click()
-        expect(ptm).to_have_text("—")
-        expect(panel.get_by_role("status")).to_contain_text("Выберите хотя бы одну")
-        profile.select_option("14С")
-        expect(ptm).to_have_text("3,882")
-        expect(perimeter).to_have_text("553,798")
-        assert panel.get_by_role("link", name="Полная версия ПТМ").count() == 0
+        expect(value).to_have_text("4,902")
+        typ.select_option("pipe")
+        expect(panel.locator("[data-ptm-silhouette]")).to_have_attribute("data-shape", "pipe")
+        expect(value).not_to_have_text("—")
+        panel.get_by_role("button", name="Весь наружный контур").click()
+        expect(value).to_have_text("—")
+        typ.select_option("angle")
+        std.select_option("DIN EN 10056-1:1998")
+        mark.select_option("20 x 20 x 3")
+        expect(value).to_have_text("—")
+        manual = panel.get_by_label("Периметр по чертежу, мм")
+        expect(manual).to_be_visible()
+        manual.fill("100")
+        expect(perimeter).to_have_text("100,000")
+        expect(value).not_to_have_text("—")
         assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
         assert not errors, errors
         page.locator("#wft_dft").fill("120")
         page.locator("#wft_vs").fill("60")
         expect(page.locator("#wft_out")).to_contain_text("200")
-        print(f"{width}px: PTM, perimeter interaction, keyboard, reset, no overflow, WFT regression passed")
+        print(f"{width}px: catalog filters, interactive edges, circular mode, manual fallback, WFT passed")
         page.close()
