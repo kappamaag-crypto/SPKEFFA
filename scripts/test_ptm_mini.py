@@ -15,6 +15,17 @@ with sync_playwright() as pw:
         panel = page.get_by_role("region", name="Быстрый расчёт ПТМ")
         expect(panel).to_be_visible(timeout=2000)
         assert panel.bounding_box()["y"] < page.locator(".calc-grid").bounding_box()["y"]
+        sections = [panel.locator(s) for s in (".ptm-pick", ".ptm-sketch", ".ptm-result")]
+        expect(panel.get_by_role("heading", level=3)).to_have_text(
+            ["Профиль", "Обогреваемый контур", "Результат"]
+        )
+        boxes = [section.bounding_box() for section in sections]
+        if width <= 760:
+            assert boxes[0]["y"] < boxes[1]["y"] < boxes[2]["y"], boxes
+        else:
+            assert boxes[0]["x"] < boxes[1]["x"] < boxes[2]["x"], boxes
+        for button in ("Ручной ввод", "Верхняя грань"):
+            assert panel.get_by_role("button", name=button, exact=True).bounding_box()["height"] >= 44
         typ = panel.get_by_label("Тип профиля")
         std = panel.get_by_label("Стандарт")
         mark = panel.get_by_label("Типоразмер")

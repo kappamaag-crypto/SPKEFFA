@@ -18,7 +18,7 @@
   <meta name="theme-color" content="#1a365d">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/raskroy-promo.css">
-  <link rel="stylesheet" href="css/ptm-mini.css?v=4">
+  <link rel="stylesheet" href="css/ptm-mini.css?v=5">
   <style>
     .calc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin:28px 0 40px}
     .calc-card{background:#fff;border:1px solid var(--color-border);border-radius:12px;padding:22px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
@@ -65,15 +65,16 @@
         <h2 id="ptm-mini-title">Быстрый расчёт ПТМ</h2>
         <button type="button" class="ptm-reference" data-ptm-mode hidden>Ручной ввод</button>
       </div>
-      <p class="ptm-intro">Выберите профиль. Оранжевые участки схемы входят в обогреваемый периметр.</p>
+      <p class="ptm-intro">Выберите профиль и нажмите на стороны, которые обогреваются.</p>
       <p class="ptm-status" data-ptm-load role="status">Загружаем сортамент…</p>
       <noscript><p class="ptm-status">Для расчёта включите JavaScript.</p></noscript>
       <div class="ptm-layout" hidden>
         <div class="ptm-pick">
+          <h3 class="ptm-section-title">Профиль</h3>
           <label>Тип профиля<select data-ptm-type></select></label>
           <label>Стандарт<select data-ptm-standard></select></label>
           <label>Типоразмер<select data-ptm-size></select></label>
-          <label>Поиск размера<input type="search" data-ptm-search placeholder="Например, 18М"></label>
+          <label>Поиск размера<input type="search" data-ptm-search placeholder="18М, 20С"></label>
           <div class="ptm-geometry" data-ptm-fields hidden></div>
           <div class="ptm-manual" hidden>
             <label>Периметр по чертежу, мм<input type="number" min="0" step="any" inputmode="decimal" data-ptm-manual></label>
@@ -81,6 +82,7 @@
           </div>
         </div>
         <div class="ptm-sketch">
+          <h3 class="ptm-section-title">Обогреваемый контур</h3>
           <svg viewBox="0 0 210 166" aria-hidden="true">
             <path class="ptm-outline" fill-rule="evenodd" data-ptm-silhouette></path>
             <g data-ptm-paths></g>
@@ -88,6 +90,7 @@
           <div class="ptm-controls" role="group" aria-label="Обогреваемый контур"></div>
         </div>
         <div class="ptm-result">
+          <h3 class="ptm-section-title">Результат</h3>
           <dl>
             <div><dt>ПТМ</dt><dd><strong class="ptm-big" data-ptm-value>—</strong> мм</dd></div>
             <div><dt>Периметр</dt><dd><strong data-ptm-perimeter>—</strong> мм</dd></div>
@@ -99,7 +102,7 @@
         </div>
       </div>
       <div class="ptm-next">
-        <a class="ptm-full-link" href="/ptm/" data-ptm-full>Открыть полную версию калькулятора ПТМ</a>
+        <a class="ptm-full-link" href="/ptm/" data-ptm-full>Открыть полную версию ПТМ</a>
         <span>Ведомость и экспорт в Excel</span>
       </div>
       <p class="ptm-note">Схема условная. Сортамент справочный: для проекта сверьте сечение и обогрев по чертежу. Без подбора огнезащиты.</p>
