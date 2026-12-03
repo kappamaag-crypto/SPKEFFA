@@ -19,6 +19,8 @@ with sync_playwright() as pw:
         expect(panel.get_by_role("heading", level=3)).to_have_text(
             ["Профиль", "Обогреваемый контур", "Результат"]
         )
+        for heading in panel.get_by_role("heading", level=3).all():
+            expect(heading).to_have_css("text-align", "center")
         boxes = [section.bounding_box() for section in sections]
         if width <= 760:
             assert boxes[0]["y"] < boxes[1]["y"] < boxes[2]["y"], boxes
