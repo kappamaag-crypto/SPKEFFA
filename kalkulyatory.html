@@ -92,6 +92,8 @@
             <div><dt>ПТМ</dt><dd><strong class="ptm-big" data-ptm-value>—</strong> мм</dd></div>
             <div><dt>Периметр</dt><dd><strong data-ptm-perimeter>—</strong> мм</dd></div>
             <div><dt>Площадь сечения</dt><dd><strong data-ptm-area>—</strong> см²</dd></div>
+            <div><dt>S/1 м · на погонный метр</dt><dd><strong data-ptm-s-per-meter>—</strong> м²</dd></div>
+            <div><dt>S/1 т · на тонну металла</dt><dd><strong data-ptm-s-per-tonne>—</strong> м²</dd></div>
           </dl>
           <p class="ptm-status" data-ptm-status role="status"></p>
         </div>
@@ -210,8 +212,8 @@
 
   <footer class="footer"></footer>
   <script src="js/nav.js"></script>
-  <script src="js/ptm-mini-geometry.js?v=3" defer></script>
-  <script src="js/ptm-mini.js?v=4" defer></script>
+  <script src="js/ptm-mini-geometry.js?v=4" defer></script>
+  <script src="js/ptm-mini.js?v=5" defer></script>
   <script>
   (function(){
     function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:null}

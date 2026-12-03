@@ -73,5 +73,22 @@
     return positive(area) && positive(perimeter) ? quotient(area*100,perimeter) : null;
   }
 
-  return { dimensions, sheet, custom };
+  // Steel density used by the full calculator: 7850 kg/m³.
+  const steelDensity = 7850;
+  function paintedSurface(perimeterMm, kgPerMeter) {
+    if (!radius(perimeterMm)) return [null, null];
+    const perMeter = perimeterMm / 1000;
+    const perTonne = positive(kgPerMeter) ? perimeterMm / kgPerMeter : null;
+    return [perMeter, Number.isFinite(perTonne) ? perTonne : null];
+  }
+  function sheetSurface(thicknessMm, widthMm, planes) {
+    if (![0,1,2].includes(planes)) return [null, null];
+    const linear = positive(widthMm) ? planes * (widthMm / 1000) : (planes ? null : 0);
+    const kgPerSquareMeter = thicknessMm * (steelDensity / 1000);
+    const perTonne = positive(kgPerSquareMeter) ? 1000 * planes / kgPerSquareMeter : null;
+    return [linear, Number.isFinite(perTonne) ? perTonne : null];
+  }
+  const steelLinearMass = areaCm2 => positive(areaCm2) ? areaCm2 * (steelDensity / 10000) : null;
+
+  return { dimensions, sheet, custom, paintedSurface, sheetSurface, steelLinearMass };
 });

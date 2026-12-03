@@ -46,3 +46,21 @@ test("missing, non-finite, zero, and impossible geometry cannot produce a result
     ["rhs",{h:60,b:40,t:2,r:22}], ["u",{h:100,b:60,tw:6,tf:8,r:0,r2:-1}]
   ]) assert.equal(dimensions(type,d),null,JSON.stringify(d));
 });
+test("surface areas use the chosen heated perimeter and linear mass", () => {
+  const { paintedSurface, steelLinearMass } = require("../js/ptm-mini-geometry.js");
+  const [perM, perT] = paintedSurface(581.122, 25.8);
+  equal(perM, .581122);
+  equal(perT, 581.122 / 25.8);
+  equal(steelLinearMass(20), 15.7);
+  assert.deepEqual(paintedSurface(null, 25.8), [null, null]);
+  assert.deepEqual(paintedSurface(0, 25.8), [0, 0]);
+  assert.deepEqual(paintedSurface(400, null), [0.4, null]);
+});
+test("sheet surface per tonne does not require the strip width", () => {
+  const { sheetSurface } = require("../js/ptm-mini-geometry.js");
+  const [perM, perT] = sheetSurface(10, 500, 2);
+  equal(perM, 1);
+  equal(perT, 2000 / 78.5);
+  assert.deepEqual(sheetSurface(10, NaN, 2), [null, perT]);
+  assert.deepEqual(sheetSurface(10, 500, 0), [0, 0]);
+});

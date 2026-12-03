@@ -27,12 +27,12 @@
   const configs = {
     i: ["h","b","tw","tf","r"], u: ["h","b","tw","tf","r","r2"],
     angle: ["h","b","t","r","r2"], rhs: ["h","b","t","r"],
-    pipe: ["d","t"], solid: ["d"], plate: ["thickness"], custom: ["area","perimeter"]
+    pipe: ["d","t"], solid: ["d"], plate: ["thickness","sheetWidth"], custom: ["area","perimeter"]
   };
   const fieldLabels = {
     h: "Высота h, мм", b: "Ширина b, мм", tw: "Толщина стенки tw, мм", tf: "Толщина полки tf, мм",
     t: "Толщина t, мм", d: "Наружный диаметр d, мм", r: "Радиус R, мм", r2: "Радиус кромки r, мм",
-    thickness: "Толщина листа, мм", area: "Площадь сечения, см²", perimeter: "Обогреваемый периметр, мм"
+    thickness: "Толщина листа, мм", sheetWidth: "Ширина листа или полосы, мм", area: "Площадь сечения, см²", perimeter: "Обогреваемый периметр, мм"
   };
   const number = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
   const sort = new Intl.Collator("ru", { numeric: true });
@@ -51,6 +51,7 @@
   const find = id => panel.querySelector("[data-ptm-" + id + "]");
   const type = find("type"), standard = find("standard"), mark = find("size"), search = find("search");
   const area = find("area"), value = find("value"), perimeter = find("perimeter"), status = find("status");
+  const perMeter = find("s-per-meter"), perTonne = find("s-per-tonne");
   const manual = find("manual"), reference = find("reference"), silhouette = find("silhouette"), paths = find("paths");
   const controls = panel.querySelector(".ptm-controls"), layout = panel.querySelector(".ptm-layout");
   const diagram = panel.querySelector(".ptm-sketch"), loadStatus = find("load"), mode = find("mode"), fields = find("fields");
@@ -92,10 +93,11 @@
       }
       const help = document.createElement("p");
       help.className = "ptm-hint";
-      if (shape === "plate") help.textContent = "Отметьте одну или обе широкие плоскости. Торцы не учитываются.";
+      if (shape === "plate") help.textContent = "Отметьте широкие плоскости. Для S/1 м укажите ширину. Торцы не учитываются.";
       else if (shape === "custom") help.textContent = "Возьмите площадь сечения и обогреваемый периметр из чертежа.";
       else if (configs[shape].includes("r")) help.textContent = "Для острых углов укажите радиус 0. Для сечения с уклоном полок введите A и P в «Произвольном сечении».";
-      if (help.textContent) fields.append(help);
+      if (shape !== "plate") help.textContent += (help.textContent ? " " : "") + "Масса для стали: плотность 7 850 кг/м³.";
+      fields.append(help);
       current = null;
       selectProfile();
     }
@@ -147,7 +149,7 @@
   }
 
   function render() {
-    let a = null, p = null, ptm = null, message = "";
+    let a = null, p = null, ptm = null, message = "", sheetAreas = null;
     const available = keys(), shape = type.value;
     const calcP = (full, parts) => active.size === available.length ? full :
       available.reduce((sum, side, i) => sum + (active.has(side) ? parts[i] : 0), 0);
@@ -157,6 +159,7 @@
       const dims = Object.fromEntries([...fields.querySelectorAll("input")].map(x => [x.dataset.dim,x.valueAsNumber]));
       if (shape === "plate") {
         ptm = geometry.sheet(dims.thickness,active.size);
+        sheetAreas = geometry.sheetSurface(dims.thickness,dims.sheetWidth,active.size);
         message = ptm !== null ? "Обогреваемые плоскости: " + active.size + " из 2." :
           active.size ? "Укажите толщину листа больше нуля." : "Отметьте хотя бы одну плоскость.";
       } else if (shape === "custom") {
@@ -189,6 +192,10 @@
     area.textContent = a === null ? "—" : number.format(a);
     perimeter.textContent = p ? number.format(p) : "—";
     value.textContent = ptm === null ? "—" : number.format(ptm);
+    const kgPerMeter = current ? current[5] : geometry.steelLinearMass(a);
+    const [sMeter, sTonne] = sheetAreas || geometry.paintedSurface(p, kgPerMeter);
+    perMeter.textContent = sMeter === null ? "—" : number.format(sMeter);
+    perTonne.textContent = sTonne === null ? "—" : number.format(sTonne);
     status.textContent = message;
   }
 
@@ -217,7 +224,7 @@
     selectType();
     layout.hidden = false;
   }
-  fetch("/data/ptm-mini-catalog.json?v=2").then(response => {
+  fetch("/data/ptm-mini-catalog.json?v=3").then(response => {
     if (!response.ok) throw new Error("Catalogue unavailable");
     return response.json();
   }).then(data => {

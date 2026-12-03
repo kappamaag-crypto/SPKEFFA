@@ -41,9 +41,9 @@ const types = Object.create(null), keyset = new Set(), sides = ["top", "right", 
 const stats = { auto: 0, reference: 0, manual: 0, radiusGuarded: 0 };
 const round = n => Number(n.toFixed(7));
 for (const row of rows) {
-  const x = ctx.profileRow(row), {shape, gost, name, area} = x;
+  const x = ctx.profileRow(row), {shape, gost, name, area, mass} = x;
   const key = JSON.stringify([shape, gost, name]);
-  assert(!keyset.has(key) && area > 0 && ["i","u","angle","rhs","pipe","solid"].includes(shape), key);
+  assert(!keyset.has(key) && area > 0 && Number.isFinite(mass) && mass > 0 && ["i","u","angle","rhs","pipe","solid"].includes(shape), key);
   keyset.add(key);
   // Known imports omitted a secondary radius. Do not silently interpret it as zero.
   const ignoredRadius = ["angle","u"].includes(shape) && x.source.includes("mikizol.ru/") && !x.r2;
@@ -73,7 +73,7 @@ for (const row of rows) {
   else if (!ignoredRadius && x.pExplicit) { p = x.p; reference = true; stats.reference++; }
   else stats.manual++;
   const groups = types[shape] ||= Object.create(null);
-  (groups[gost] ||= []).push([name, area, p, parts, reference ? 1 : 0]);
+  (groups[gost] ||= []).push([name, area, p, parts, reference ? 1 : 0, mass]);
 }
 const order = new Intl.Collator("ru", {numeric: true});
 for (const groups of Object.values(types)) for (const list of Object.values(groups)) list.sort((a,b) => order.compare(a[0], b[0]));
