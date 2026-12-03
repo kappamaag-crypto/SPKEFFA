@@ -91,3 +91,7 @@
 @media (max-width: 700px) {
   .ptm-layout[data-mode="custom"] .ptm-result { grid-column: 1 / -1; }
 }
+.ptm-next { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; margin: 8px 0; color: var(--ptm-muted); font-size: .83rem; }
+.ptm-next .ptm-full-link { display: inline-flex; align-items: center; min-height: 40px; padding: 5px 10px; border: 1px solid var(--ptm-ink); border-radius: 6px; background: var(--ptm-ink); color: #fff; font-weight: 600; text-decoration: none; }
+.ptm-next .ptm-full-link:hover { background: #254a78; }
+.ptm-next .ptm-full-link:focus-visible { outline: 2px solid #174b84; outline-offset: 3px; }

@@ -18,7 +18,7 @@
   <meta name="theme-color" content="#1a365d">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/raskroy-promo.css">
-  <link rel="stylesheet" href="css/ptm-mini.css?v=3">
+  <link rel="stylesheet" href="css/ptm-mini.css?v=4">
   <style>
     .calc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:28px 0 40px}
     .calc-card{background:#fff;border:1px solid var(--color-border);border-radius:12px;padding:22px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
@@ -97,6 +97,10 @@
           </dl>
           <p class="ptm-status" data-ptm-status role="status"></p>
         </div>
+      </div>
+      <div class="ptm-next">
+        <a class="ptm-full-link" href="/ptm/" data-ptm-full>Открыть полную версию</a>
+        <span>Ведомость и экспорт в Excel</span>
       </div>
       <p class="ptm-note">Схема условная. Сортамент справочный: для проекта сверьте сечение и обогрев по чертежу. Без подбора огнезащиты.</p>
     </section>
@@ -213,7 +217,7 @@
   <footer class="footer"></footer>
   <script src="js/nav.js"></script>
   <script src="js/ptm-mini-geometry.js?v=4" defer></script>
-  <script src="js/ptm-mini.js?v=5" defer></script>
+  <script src="js/ptm-mini.js?v=6" defer></script>
   <script>
   (function(){
     function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:null}

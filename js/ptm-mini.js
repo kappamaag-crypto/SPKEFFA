@@ -148,6 +148,34 @@
     render();
   }
 
+  function updateFullLink() {
+    const link = find("full");
+    const shape = type.value, catalogMode = layout.dataset.mode === "catalog";
+    const params = new URLSearchParams({ ptm: "1", mode: catalogMode ? "catalog" : "dimensions", type: shape });
+    link.href = "/ptm/";
+    if (catalogMode) {
+      if (!current) return;
+      params.set("gost", standard.value);
+      params.set("profile", current[0]);
+      const p = manual.valueAsNumber;
+      if (!keys().length && Number.isFinite(p) && p > 0) params.set("manualP", p);
+    } else {
+      const fieldNames = { r: "radiusR", r2: "radiusR2", thickness: "t", area: "areaA", perimeter: "periP" };
+      for (const input of fields.querySelectorAll("input")) {
+        const key = input.dataset.dim;
+        // The full app only uses thickness and selected broad faces for a sheet.
+        if (key === "sheetWidth") continue;
+        const n = input.valueAsNumber;
+        if (!Number.isFinite(n) || n < 0 || (n === 0 && key !== "r" && key !== "r2")) return;
+        const value = key === "area" ? n * 100 : n; // cm² → mm²
+        if (!Number.isFinite(value) || value > 1e9) return;
+        params.set(fieldNames[key] || key, value);
+      }
+    }
+    if (keys().length) params.set("faces", [...active].join(","));
+    link.href = "/ptm/#" + params;
+  }
+
   function render() {
     let a = null, p = null, ptm = null, message = "", sheetAreas = null;
     const available = keys(), shape = type.value;
@@ -197,6 +225,7 @@
     perMeter.textContent = sMeter === null ? "—" : number.format(sMeter);
     perTonne.textContent = sTonne === null ? "—" : number.format(sTonne);
     status.textContent = message;
+    updateFullLink();
   }
 
   panel.addEventListener("click", event => {
