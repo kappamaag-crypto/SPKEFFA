@@ -235,3 +235,19 @@ a { color: inherit; text-decoration: none; }
   .hero .brand-logo-pill img { height: 28px; max-width: 90px; }
   .products-grid { grid-template-columns: 1fr; }
 }
+
+.calc-tools-container { max-width: 980px; }
+
+/* Wide site grid. The standalone PTM page does not load this stylesheet. */
+@media (min-width: 1200px) {
+  .container { max-width: 1320px; padding-inline: 24px; }
+  .hero h1 { max-width: 1200px; margin-inline: auto; text-wrap: balance; }
+  .hero .hero-brands { gap: 24px; }
+  .hero .hero-brands .brand-logo-pill { width: 190px; }
+  #about .about-grid { max-width: 800px; margin-inline: auto; }
+  .products-grid:has(> .product-card:nth-child(3)),
+  .container > .calc-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
