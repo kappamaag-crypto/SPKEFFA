@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="css/raskroy-promo.css">
   <link rel="stylesheet" href="css/ptm-mini.css?v=4">
   <style>
-    .calc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:28px 0 40px}
+    .calc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin:28px 0 40px}
     .calc-card{background:#fff;border:1px solid var(--color-border);border-radius:12px;padding:22px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
     .calc-card h3{font-size:1.05rem;color:var(--color-primary);margin:0 0 6px;line-height:1.35}
     .calc-card .calc-en{font-size:.8rem;color:var(--color-text-light);margin-bottom:14px}
@@ -99,7 +99,7 @@
         </div>
       </div>
       <div class="ptm-next">
-        <a class="ptm-full-link" href="/ptm/" data-ptm-full>Открыть полную версию</a>
+        <a class="ptm-full-link" href="/ptm/" data-ptm-full>Открыть полную версию калькулятора ПТМ</a>
         <span>Ведомость и экспорт в Excel</span>
       </div>
       <p class="ptm-note">Схема условная. Сортамент справочный: для проекта сверьте сечение и обогрев по чертежу. Без подбора огнезащиты.</p>

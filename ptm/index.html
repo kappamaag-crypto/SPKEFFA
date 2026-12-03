@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Калькулятор ПТМ металлоконструкций | СПК ЭФФА</title>
-<meta name="description" content="Расчёт приведённой толщины металла, обогреваемого периметра и площади поверхности. Подготовка ведомости и экспорт XLSX. Данные сортамента требуют проверки по первоисточнику.">
+<title>Калькулятор ПТМ онлайн: приведённая толщина металла | СПК ЭФФА</title>
+<meta name="description" content="Рассчитайте ПТМ, обогреваемый периметр и площадь металлоконструкций. Выберите грани профиля на схеме и скачайте ведомость Excel.">
 <link rel="canonical" href="https://spk-effa.ru/ptm/">
-<meta name="theme-color" content="#1a365d"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="СПК ЭФФА"><meta property="og:url" content="https://spk-effa.ru/ptm/"><meta property="og:title" content="Калькулятор ПТМ металлоконструкций | СПК ЭФФА"><meta property="og:description" content="Расчёт приведённой толщины металла, обогреваемого периметра и ведомость металлоконструкций.">
-<link rel="stylesheet" href="style.css?v=site-header-1"><link rel="stylesheet" href="/css/site-header.css">
+<meta name="theme-color" content="#1a365d"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="СПК ЭФФА"><meta property="og:url" content="https://spk-effa.ru/ptm/"><meta property="og:title" content="Калькулятор ПТМ онлайн: приведённая толщина металла | СПК ЭФФА"><meta property="og:description" content="Рассчитайте ПТМ, обогреваемый периметр и площадь металлоконструкций. Выберите грани профиля на схеме и скачайте ведомость Excel.">
+<link rel="stylesheet" href="style.css?v=ptm-adaptive-1"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://spk-effa.ru/"}, {"@type": "ListItem", "position": 2, "name": "Калькуляторы", "item": "https://spk-effa.ru/kalkulyatory.html"}, {"@type": "ListItem", "position": 3, "name": "ПТМ", "item": "https://spk-effa.ru/ptm/"}]}</script>
+<link rel="stylesheet" href="/css/site-header.css">
+<link rel="stylesheet" href="/css/ptm-page.css?v=1">
 
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -23,7 +25,7 @@
     <a href="/" class="logo">СПК ЭФФА</a><nav class="nav"></nav>
     <a href="tel:+79829059348" class="header-phone">+7 (982) 905-93-48</a>
   </div></header>
-<section class="page-intro"><div class="page-intro-inner"><p class="page-eyebrow">Расчётный инструмент СПК ЭФФА</p><h1>Калькулятор приведённой толщины металла</h1><p>Рассчитайте ПТМ и подготовьте ведомость. Сортамент справочный: сверяйте размеры и контур по чертежам и первичным документам.</p></div></section>
+<section class="page-intro"><div class="page-intro-inner"><nav class="ptm-breadcrumb no-print" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/kalkulyatory.html">Калькуляторы</a><span aria-hidden="true">/</span><span aria-current="page">ПТМ</span></nav><h1>Калькулятор приведённой толщины металла (ПТМ)</h1><p class="ptm-lead">Рассчитайте ПТМ и площадь поверхности. Выберите профиль и обогреваемые грани на схеме, соберите позиции в ведомость и скачайте Excel.</p><p class="ptm-scope">Калькулятор не подбирает огнезащиту. Размеры и контур сверяйте по чертежам и первичным документам.</p></div></section>
 <main>
 <nav class="workflow-nav no-print" aria-label="Этапы расчёта"><a href="#profileStep"><b>1</b><span>Профиль</span></a><a href="#bomStep"><b>2</b><span>Ведомость и XLSX</span></a></nav>
 <details class="utility-disclosure no-print" id="userGuide" style="margin-bottom:10px"><summary><span>Как пользоваться калькулятором</span><small>Краткая инструкция и пояснение параметров</small></summary><div class="utility-body"><ol style="margin:10px 0 8px;padding-left:22px;line-height:1.55"><li>Выберите тип профиля и типоразмер либо задайте геометрию вручную.</li><li>Проверьте обогреваемые грани и количество элементов. Для непроверенного профиля укажите P по проектному источнику вручную.</li><li>Укажите требуемый R. В режиме ВСН проверьте группу сложности по чертежам.</li><li>Добавьте конструкцию в ведомость и выгрузите XLSX. Поля ОГЗ заполните вручную на основании применимого документа.</li></ol><p><a class="help-jump" href="#help">Открыть полную инструкцию, подсказки и ответы на вопросы ↓</a></p><p class="note">Каталог содержит справочные перепечатки и расчётные величины. Полная построчная нормативная сверка не завершена.</p></div></details>

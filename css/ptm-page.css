@@ -1,0 +1,65 @@
+/* Public PTM layout; loaded after the standalone calculator styles. */
+.ptm-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0 0 12px;
+  color: #52677a;
+  font-size: .85rem;
+}
+.ptm-breadcrumb a { text-decoration: underline; text-underline-offset: .15em; }
+.page-intro p.ptm-lead {
+  max-width: 760px;
+  margin: 10px 0 0;
+  color: #374b5e;
+}
+.page-intro p.ptm-scope:last-child {
+  margin: 6px 0 0;
+  color: #52677a;
+  font-size: .86rem;
+}
+
+@media screen {
+  .right-workbench #profileSvg {
+    height: auto;
+    aspect-ratio: 460 / 360;
+    max-height: 360px;
+  }
+  .profile-kind-icon { flex-shrink: 0; }
+}
+
+@media screen and (min-width: 901px) and (max-width: 1060px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media screen and (min-width: 1061px) and (max-width: 1299px) {
+  .layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exposure-workspace { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .exposure-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .exposure-stat { grid-template-columns: minmax(0, 1fr) minmax(64px, auto) auto; gap: 4px; font-size: 12px; }
+  .exposure-stat strong { font-size: .95rem; padding: 6px 4px; }
+  .profile-kind-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 1229px) {
+  #bomTable tbody tr.bom-section-row td.bom-row-actions { display: flex; padding: 6px 8px; }
+  #bomTable .bom-row-actions button { min-width: 34px; min-height: 34px; flex-basis: 34px; }
+}
+@media screen and (min-width: 681px) and (max-width: 1229px) {
+  #bomTable tbody tr:not(.bom-section-row) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+  #bomTable tbody tr:not(.bom-section-row)>td:first-child,
+  #bomTable tbody tr:not(.bom-section-row)>td.bom-row-actions { grid-column: 1 / -1; }
+  #bomTable .bom-edit { margin-left: 0; }
+  #bomTable .bom-section-title { margin-inline: auto; }
+}
+@media screen and (max-width: 600px) {
+  .help-table { min-width: 0; table-layout: fixed; overflow-wrap: anywhere; }
+  .help-table th, .help-table td { padding-inline: 5px; }
+  #bomTable .bom-row-actions button { min-width: 38px; min-height: 38px; flex-basis: 38px; }
+  .profile-kind { min-height: 46px; }
+}
+@media screen and (max-width: 380px) {
+  #bomTable tbody tr:not(.bom-section-row)>td.bom-row-actions { flex-wrap: wrap; }
+  #bomTable tbody tr:not(.bom-section-row)>td.bom-row-actions::before { flex-basis: 100%; }
+}
+@media print { .ptm-breadcrumb, .ptm-scope { display: none; } }
