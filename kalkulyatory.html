@@ -18,6 +18,7 @@
   <meta name="theme-color" content="#1a365d">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/raskroy-promo.css">
+  <link rel="stylesheet" href="css/ptm-mini.css">
   <style>
     .calc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:28px 0 40px}
     .calc-card{background:#fff;border:1px solid var(--color-border);border-radius:12px;padding:22px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
@@ -59,6 +60,49 @@
   </div></section>
 
   <section class="section"><div class="container" style="max-width:980px">
+    <section class="ptm-mini" id="ptm-mini" aria-labelledby="ptm-mini-title" hidden>
+      <h2 id="ptm-mini-title">Быстрый расчёт ПТМ</h2>
+      <p class="ptm-intro">Выберите двутавр и нажмите на грани, чтобы включить или выключить обогрев. Оранжевые участки входят в периметр.</p>
+      <div class="ptm-layout">
+        <div class="ptm-pick">
+          <strong>Двутавры</strong>
+          <p>ГОСТ 19425-74</p>
+          <label for="ptm-mini-profile">Типоразмер</label>
+          <select id="ptm-mini-profile"></select>
+        </div>
+        <div class="ptm-sketch">
+          <svg viewBox="0 0 210 166" aria-hidden="true">
+            <path class="ptm-outline" d="M37 19H173V39H118V127H173V147H37V127H92V39H37Z"/>
+            <path class="ptm-hit" data-ptm-hit="top" d="M37 19H173"/>
+            <path class="ptm-line" data-ptm-line="top" d="M37 19H173"/>
+            <path class="ptm-hit" data-ptm-hit="right" d="M173 21V39H118V127H173V145"/>
+            <path class="ptm-line" data-ptm-line="right" d="M173 21V39H118V127H173V145"/>
+            <path class="ptm-hit" data-ptm-hit="bottom" d="M37 147H173"/>
+            <path class="ptm-line" data-ptm-line="bottom" d="M37 147H173"/>
+            <path class="ptm-hit" data-ptm-hit="left" d="M37 21V39H92V127H37V145"/>
+            <path class="ptm-line" data-ptm-line="left" d="M37 21V39H92V127H37V145"/>
+          </svg>
+          <p class="ptm-caption" data-ptm-profile></p>
+          <div class="ptm-controls" role="group" aria-label="Обогреваемые грани">
+            <button type="button" data-ptm-toggle="top" aria-label="Верхняя грань" aria-pressed="true">Верхняя</button>
+            <button type="button" data-ptm-toggle="right" aria-label="Правая грань" aria-pressed="true">Правая</button>
+            <button type="button" data-ptm-toggle="bottom" aria-label="Нижняя грань" aria-pressed="true">Нижняя</button>
+            <button type="button" data-ptm-toggle="left" aria-label="Левая грань" aria-pressed="true">Левая</button>
+          </div>
+        </div>
+        <div class="ptm-result">
+          <dl>
+            <div><dt>Приведённая толщина металла</dt><dd><strong class="ptm-big" data-ptm-value>—</strong> мм</dd></div>
+            <div><dt>Обогреваемый периметр</dt><dd><strong data-ptm-perimeter>—</strong> мм</dd></div>
+            <div><dt>Площадь сечения</dt><dd><strong data-ptm-area>—</strong> см²</dd></div>
+          </dl>
+          <p class="ptm-status" data-ptm-status role="status"></p>
+        </div>
+      </div>
+      <p class="ptm-note">ПТМ = A / P. Периметры справочные. Для проектного расчёта проверьте сечение и фактические стороны обогрева по чертежу. Подбора огнезащиты нет.</p>
+      <p class="ptm-coming">Полная версия с ведомостью и Excel пока недоступна на сайте.</p>
+    </section>
+
     <p class="calc-intro">Значения справочные. Для точного расхода по Blank / ЭФФА оставьте заявку на расчёт.</p>
     <div class="calc-grid">
 
@@ -170,6 +214,7 @@
 
   <footer class="footer"></footer>
   <script src="js/nav.js"></script>
+  <script src="js/ptm-mini.js" defer></script>
   <script>
   (function(){
     function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:null}
