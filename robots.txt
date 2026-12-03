@@ -1,15 +1,10 @@
 # robots.txt для https://spk-effa.ru/
-# Обновлено: 2026-08-01
+# Обновлено: 2026-12-03
 
+# Общие правила обхода страниц.
 User-agent: *
-Allow: /
-Disallow: /yandex_263ea89542f6f9ea.html
-Disallow: /.well-known/
-Disallow: /docs/README.md
-Disallow: /products/
-Disallow: /404.html
-
 User-agent: Googlebot
+User-agent: bingbot
 Allow: /
 Disallow: /yandex_263ea89542f6f9ea.html
 Disallow: /.well-known/
@@ -21,14 +16,6 @@ User-agent: Googlebot-Image
 Allow: /
 
 User-agent: Yandex
-Allow: /
-Disallow: /yandex_263ea89542f6f9ea.html
-Disallow: /.well-known/
-Disallow: /docs/README.md
-Disallow: /products/
-Disallow: /404.html
-Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&ysclid&gclid&fbclid
-
 User-agent: YandexBot
 Allow: /
 Disallow: /yandex_263ea89542f6f9ea.html
@@ -40,14 +27,6 @@ Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&yscli
 
 User-agent: YandexImages
 Allow: /
-
-User-agent: bingbot
-Allow: /
-Disallow: /yandex_263ea89542f6f9ea.html
-Disallow: /.well-known/
-Disallow: /docs/README.md
-Disallow: /products/
-Disallow: /404.html
 
 Sitemap: https://spk-effa.ru/sitemap.xml
 Sitemap: https://spk-effa.ru/sitemap-image.xml
