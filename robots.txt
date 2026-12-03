@@ -9,7 +9,6 @@ Allow: /
 Disallow: /yandex_263ea89542f6f9ea.html
 Disallow: /.well-known/
 Disallow: /docs/README.md
-Disallow: /products/
 Disallow: /404.html
 
 User-agent: Googlebot-Image
@@ -21,7 +20,6 @@ Allow: /
 Disallow: /yandex_263ea89542f6f9ea.html
 Disallow: /.well-known/
 Disallow: /docs/README.md
-Disallow: /products/
 Disallow: /404.html
 Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&ysclid&gclid&fbclid
 
