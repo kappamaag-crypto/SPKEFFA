@@ -16,6 +16,14 @@
   }
 
   function ensureNav() {
+    var mount = document.getElementById('site-header');
+    if (mount) {
+      var sharedHeader = document.createElement('header');
+      sharedHeader.className = 'header' + (mount.hasAttribute('data-no-print') ? ' no-print' : '');
+      sharedHeader.innerHTML = '<div class="header-inner"><a href="/" class="logo">СПК ЭФФА</a><nav class="nav"></nav></div>';
+      mount.replaceWith(sharedHeader);
+    }
+
     var header = document.querySelector('.header-inner');
     if (!header) return;
 
