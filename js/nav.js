@@ -61,7 +61,7 @@
       '</div>';
 
     function updateCurrentNav() {
-      var path = window.location.pathname.replace(/\\/+$/, '') || '/';
+      var path = window.location.pathname.replace(/\/+$/, '') || '/';
       var hash = window.location.hash;
       var key = '';
       if (path.indexOf('/blank') === 0) key = 'blank';
