@@ -93,7 +93,7 @@ breadcrumb_json = json.dumps({
     ],
 }, ensure_ascii=False)
 template = template.replace("</head>", '<script type="application/ld+json">' + breadcrumb_json + '</script>\n</head>', 1)
-template = template.replace('href="style.css"', 'href="style.css?v=ptm-adaptive-1"', 1)
+template = template.replace('href="style.css"', 'href="style.css?v=20261205-shared-header"', 1)
 # The PTM stylesheet is followed by the shared header stylesheet so imports keep
 # the exact main-site header gutters and menu rules after every regeneration.
 template = re.sub(r'<link rel="stylesheet" href="/css/(?:site-header|ptm-page)\.css(?:\?[^\"]*)?">\s*', '', template)
