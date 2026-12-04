@@ -22,13 +22,15 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  max-width: 1140px;
+  max-width: 1300px;
   margin: 0 auto;
   padding: 0 16px;
   height: 64px;
   position: relative;
   gap: 16px;
 }
+/* Keep the brand header wider than the page content container. */
+.header .header-inner { max-width: 1300px; }
 .logo {
   font-size: 1.15rem;
   font-weight: 800;
