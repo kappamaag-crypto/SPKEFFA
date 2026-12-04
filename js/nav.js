@@ -321,9 +321,9 @@
   }
 
   function init() {
-    document.documentElement.classList.add('has-js');
     ensureStyles();
     ensureNav();
+    document.documentElement.classList.add('has-js');
     if (headerOnly) return;
     ensureFooter();
     normalizeDocButtons();

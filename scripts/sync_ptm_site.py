@@ -48,7 +48,7 @@ required_nav = ('href="/blank/"', 'href="/ognezaschita/"', 'href="/veksa/"',
 if any(link not in site_header for link in required_nav):
     raise SystemExit("The shared site header must contain the complete static navigation before PTM import.")
 template = standalone.sub(lambda _: site_header, template)
-template = template.replace("</body>", '<script src="/js/nav.js?v=20261205-shared-header" data-header-only></script></body>', 1)
+template = template.replace("</body>", '<script src="/js/nav.js?v=20261205-header-fallback" data-header-only></script></body>', 1)
 style = assets["style.css"].decode("utf-8")
 style = re.sub(r"\.(header-(?:contacts|messengers|phone)|msg-(?:btn|wa|tg|max))\b",
                r".standalone-\1", style)
@@ -97,7 +97,7 @@ template = template.replace('href="style.css"', 'href="style.css?v=20261205-shar
 # The PTM stylesheet is followed by the shared header stylesheet so imports keep
 # the exact main-site header gutters and menu rules after every regeneration.
 template = re.sub(r'<link rel="stylesheet" href="/css/(?:site-header|ptm-page)\.css(?:\?[^\"]*)?">\s*', '', template)
-template = template.replace("</head>", '<link rel="stylesheet" href="/css/ptm-page.css?v=20261205">\n<link rel="stylesheet" href="/css/site-header.css?v=20261205-shared-header">\n</head>', 1)
+template = template.replace("</head>", '<link rel="stylesheet" href="/css/ptm-page.css?v=20261205">\n<link rel="stylesheet" href="/css/site-header.css?v=20261205-header-fallback">\n</head>', 1)
 template = template.replace("</head>", "\n" + script + "\n</head>", 1)
 template = template.replace("<body>", "<body>\n" + pixel.group(1) + "\n", 1)
 assets["index.html"] = template.encode("utf-8")
