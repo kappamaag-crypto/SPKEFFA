@@ -46,13 +46,42 @@
     }
 
     nav.innerHTML =
-      '<a href="/#about">О компании</a>' +
-      '<a href="/blank/">АКЗ Blank</a>' +
-      '<a href="/ognezaschita/">Огнезащита ЭФФА</a>' +
-      '<a href="/veksa/">Наливные полы Veksa</a>' +
-      '<a href="/kalkulyatory.html">Калькуляторы</a>' +
-      '<a href="/raschet.html">Расчёт</a>' +
-      '<a href="/#contacts">Контакты</a>';
+      '<div class="nav-group"><span class="nav-group-title">Материалы</span>' +
+        '<a data-nav-key="blank" href="/blank/">АКЗ Blank</a>' +
+        '<a data-nav-key="fire" href="/ognezaschita/">Огнезащита ЭФФА</a>' +
+        '<a data-nav-key="veksa" href="/veksa/">Наливные полы Veksa</a>' +
+      '</div>' +
+      '<div class="nav-group"><span class="nav-group-title">Инструменты</span>' +
+        '<a data-nav-key="calculators" href="/kalkulyatory.html">Калькуляторы</a>' +
+        '<a data-nav-key="estimate" href="/raschet.html">Расчёт</a>' +
+      '</div>' +
+      '<div class="nav-group"><span class="nav-group-title">Компания</span>' +
+        '<a data-nav-key="about" href="/#about">О компании</a>' +
+        '<a data-nav-key="contacts" href="/#contacts">Контакты</a>' +
+      '</div>';
+
+    function updateCurrentNav() {
+      var path = window.location.pathname.replace(/\\/+$/, '') || '/';
+      var hash = window.location.hash;
+      var key = '';
+      if (path.indexOf('/blank') === 0) key = 'blank';
+      else if (path.indexOf('/ognezaschita') === 0) key = 'fire';
+      else if (path.indexOf('/veksa') === 0) key = 'veksa';
+      else if (path.indexOf('/ptm') === 0 || path === '/kalkulyatory.html') key = 'calculators';
+      else if (path === '/raschet.html') key = 'estimate';
+      else if (path === '/' && hash === '#about') key = 'about';
+      else if (path === '/' && hash === '#contacts') key = 'contacts';
+
+      nav.querySelectorAll('a[data-nav-key]').forEach(function (link) {
+        if (link.getAttribute('data-nav-key') === key && key) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+    updateCurrentNav();
+    window.addEventListener('hashchange', updateCurrentNav);
 
     var oldMsg = header.querySelector('.header-messengers');
     if (oldMsg) oldMsg.remove();
@@ -198,6 +227,35 @@
     });
   }
 
+  function layoutTechnicalData() {
+    var content = document.querySelector('.product-content .container');
+    if (!content || content.querySelector('.product-data-grid')) return;
+
+    var headings = Array.from(content.querySelectorAll(':scope > h2'));
+    var specsHeading = headings.find(function (h) { return /^Технические характеристики$/i.test(h.textContent.trim()); });
+    var conditionsHeading = headings.find(function (h) { return /^Условия нанесения$/i.test(h.textContent.trim()); });
+    if (!specsHeading || !conditionsHeading || specsHeading.parentElement !== conditionsHeading.parentElement) return;
+
+    var specsTable = specsHeading.nextElementSibling;
+    var conditionsTable = conditionsHeading.nextElementSibling;
+    if (!specsTable || !conditionsTable || !specsTable.classList.contains('table-wrap') || !conditionsTable.classList.contains('table-wrap')) return;
+
+    var grid = document.createElement('div');
+    grid.className = 'product-data-grid';
+    var specsCard = document.createElement('section');
+    specsCard.className = 'product-data-card';
+    var conditionsCard = document.createElement('section');
+    conditionsCard.className = 'product-data-card';
+
+    specsHeading.parentNode.insertBefore(grid, specsHeading);
+    specsCard.appendChild(specsHeading);
+    specsCard.appendChild(specsTable);
+    conditionsCard.appendChild(conditionsHeading);
+    conditionsCard.appendChild(conditionsTable);
+    grid.appendChild(specsCard);
+    grid.appendChild(conditionsCard);
+  }
+
   function injectBreadcrumbJsonLd() {
     var el = document.querySelector('.breadcrumb');
     if (!el || document.getElementById('ld-breadcrumb')) return;
@@ -250,6 +308,7 @@
     ensureFooter();
     normalizeDocButtons();
     wrapSpecTables();
+    layoutTechnicalData();
     injectBreadcrumbJsonLd();
   }
 
