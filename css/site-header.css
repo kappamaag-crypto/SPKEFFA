@@ -30,7 +30,8 @@
   gap: 16px;
 }
 /* Keep the brand header wider than the page content container. */
-.header .header-inner { max-width: 1300px; }
+.header .header-inner { max-width: 1300px; padding-inline: 16px; }
+.header-navigation { display: contents; }
 .logo {
   font-size: 1.15rem;
   font-weight: 800;
@@ -68,13 +69,6 @@
 }
 .nav a:hover { color: var(--color-accent); }
 .nav-group { display: contents; }
-.nav a[data-nav-key="about"] { order: 1; }
-.nav a[data-nav-key="blank"] { order: 2; }
-.nav a[data-nav-key="fire"] { order: 3; }
-.nav a[data-nav-key="veksa"] { order: 4; }
-.nav a[data-nav-key="calculators"] { order: 5; }
-.nav a[data-nav-key="estimate"] { order: 6; }
-.nav a[data-nav-key="contacts"] { order: 7; }
 .nav-group-title { display: none; }
 .nav a[aria-current="page"] {
   color: var(--color-primary);
@@ -105,6 +99,11 @@
   gap: 6px;
   flex-shrink: 0;
 }
+.header .nav-toggle:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #fff;
+}
 .nav-toggle span {
   display: block;
   width: 24px;
@@ -128,24 +127,37 @@
 
 /* Responsive — бургер только с 900px */
 @media (max-width: 980px) {
-  .nav-toggle { display: flex; }
+  html.has-js .nav-toggle { display: flex; }
+  html:not(.has-js) .header-inner { height: auto; min-height: 64px; flex-wrap: wrap; padding-block: 12px; }
+  html:not(.has-js) .header-navigation { display: flex; flex: 1 0 100%; width: 100%; flex-direction: column; }
+  html:not(.has-js) .header-inner > .nav { flex: 1 0 100%; width: 100%; }
   .nav {
+    display: flex;
+    position: static;
+    background: #fff;
+    max-height: none;
+    overflow: visible;
+    flex-direction: column;
+    gap: 0;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: none;
+  }
+  html.has-js .header-navigation { display: contents; }
+  html.has-js .nav {
     display: none;
     position: absolute;
     top: 64px;
     left: 0;
     right: 0;
-    background: #fff;
     max-height: calc(100vh - 65px);
     max-height: calc(100dvh - 65px);
+    overflow-x: hidden;
     overflow-y: auto;
-    flex-direction: column;
-    gap: 0;
-    border-bottom: 1px solid var(--color-border);
     box-shadow: 0 8px 20px rgba(0,0,0,0.08);
     z-index: 99;
+    overscroll-behavior: contain;
   }
-  .nav.open {
+  html.has-js .nav.open {
     display: flex;
     animation: navSlide 0.22s ease;
   }
@@ -185,4 +197,5 @@
 
 @media (max-width: 350px) {
   .header-inner { gap: 8px; }
+  .header-contacts { display: none; }
 }

@@ -45,7 +45,7 @@
       header.appendChild(nav);
     }
 
-    nav.innerHTML =
+    if (!nav.querySelector('a')) nav.innerHTML =
       '<div class="nav-group"><span class="nav-group-title">Материалы</span>' +
         '<a data-nav-key="blank" href="/blank/">АКЗ Blank</a>' +
         '<a data-nav-key="fire" href="/ognezaschita/">Огнезащита ЭФФА</a>' +
@@ -59,6 +59,16 @@
         '<a data-nav-key="about" href="/#about">О компании</a>' +
         '<a data-nav-key="contacts" href="/#contacts">Контакты</a>' +
       '</div>';
+
+    nav.id = nav.id || 'site-main-nav';
+    nav.setAttribute('aria-label', nav.getAttribute('aria-label') || 'Основная навигация');
+    var navigation = header.querySelector('.header-navigation');
+    if (!navigation) {
+      navigation = document.createElement('div');
+      navigation.className = 'header-navigation';
+      header.insertBefore(navigation, nav);
+      navigation.appendChild(nav);
+    }
 
     function updateCurrentNav() {
       var path = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -125,21 +135,23 @@
 
     header.appendChild(contacts);
 
-    var toggle = header.querySelector('.nav-toggle');
+    var toggle = navigation.querySelector('.nav-toggle');
     if (!toggle) {
       toggle = document.createElement('button');
       toggle.className = 'nav-toggle';
       toggle.type = 'button';
       toggle.setAttribute('aria-label', 'Меню');
       toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-controls', nav.id);
       toggle.innerHTML = '<span></span><span></span><span></span>';
-      header.appendChild(toggle);
+      navigation.insertBefore(toggle, nav);
     }
 
-    function closeMenu() {
+    function closeMenu(returnFocus) {
       toggle.classList.remove('active');
       nav.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
+      if (returnFocus) toggle.focus();
     }
 
     function openMenu() {
@@ -153,8 +165,15 @@
       else openMenu();
     };
 
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        event.preventDefault();
+        closeMenu(true);
+      }
+    });
+
     nav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', closeMenu);
+      link.addEventListener('click', function () { closeMenu(false); });
     });
   }
 
@@ -302,14 +321,41 @@
   }
 
   function init() {
+    document.documentElement.classList.add('has-js');
     ensureStyles();
     ensureNav();
     if (headerOnly) return;
     ensureFooter();
     normalizeDocButtons();
     wrapSpecTables();
+    updateTableScrollHints();
     layoutTechnicalData();
     injectBreadcrumbJsonLd();
+  }
+
+  function updateTableScrollHints() {
+    var wrappers = Array.from(document.querySelectorAll('.table-wrap'));
+    function update() {
+      wrappers.forEach(function (wrap) {
+        var table = wrap.querySelector('table');
+        var scrollable = !!table && wrap.scrollWidth > wrap.clientWidth + 2;
+        wrap.classList.toggle('is-scrollable', scrollable);
+        wrap.classList.toggle('is-at-end', !scrollable || wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 2);
+        if (scrollable) {
+          wrap.setAttribute('tabindex', wrap.getAttribute('tabindex') || '0');
+          wrap.setAttribute('role', wrap.getAttribute('role') || 'region');
+          if (!wrap.hasAttribute('aria-label')) {
+            var heading = wrap.previousElementSibling;
+            wrap.setAttribute('aria-label', heading && /^H[1-6]$/.test(heading.tagName)
+              ? 'Таблица: ' + heading.textContent.trim()
+              : 'Таблица. Прокрутите по горизонтали для просмотра столбцов');
+          }
+        }
+      });
+    }
+    wrappers.forEach(function (wrap) { wrap.addEventListener('scroll', update, { passive: true }); });
+    window.addEventListener('resize', update, { passive: true });
+    update();
   }
 
   if (document.readyState === 'loading') {

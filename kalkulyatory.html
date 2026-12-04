@@ -27,6 +27,10 @@
     .calc-card label{display:block;font-size:.78rem;font-weight:600;color:var(--color-text-light);text-transform:uppercase;letter-spacing:.3px;margin:10px 0 5px}
     .calc-card input{width:100%;padding:10px 12px;border:1px solid var(--color-border);border-radius:6px;font-size:1rem;font-family:inherit}
     .calc-card input:focus{outline:none;border-color:var(--color-primary)}
+    .calc-card input[aria-invalid="true"]{border-color:#b42318;box-shadow:0 0 0 2px #b4231830}
+    .calc-field-error{display:block;min-height:0;margin-top:4px;color:#a1261c;font-size:.84rem;line-height:1.35}
+    .calc-field-error:empty{display:none}
+    .calc-card input:focus-visible{outline:3px solid var(--color-primary);outline-offset:2px}
     .calc-result{margin-top:16px;padding:12px 14px;background:var(--color-bg);border-radius:8px;border-left:4px solid var(--color-accent);font-size:1.05rem;font-weight:700;color:var(--color-primary);min-height:48px;display:flex;align-items:center}
     .calc-result span{font-weight:500;color:var(--color-text-light);font-size:.9rem;margin-left:6px}
     .calc-note-sm{font-size:.82rem;color:var(--color-text-light);margin-top:10px;line-height:1.45}
@@ -49,7 +53,7 @@
 <noscript><div><img src="https://mc.yandex.ru/watch/111090540" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
   <header class="header"><div class="container header-inner">
-    <a href="/" class="logo">СПК ЭФФА</a><nav class="nav"></nav>
+    <a href="/" class="logo">СПК ЭФФА</a><nav class="nav" aria-label="Основная навигация"><div class="nav-group"><span class="nav-group-title">Материалы</span><a data-nav-key="blank" href="/blank/">АКЗ Blank</a><a data-nav-key="fire" href="/ognezaschita/">Огнезащита ЭФФА</a><a data-nav-key="veksa" href="/veksa/">Наливные полы Veksa</a></div><div class="nav-group"><span class="nav-group-title">Инструменты</span><a data-nav-key="calculators" href="/kalkulyatory.html">Калькуляторы</a><a data-nav-key="estimate" href="/raschet.html">Расчёт</a></div><div class="nav-group"><span class="nav-group-title">Компания</span><a data-nav-key="about" href="/#about">О компании</a><a data-nav-key="contacts" href="/#contacts">Контакты</a></div></nav>
     <a href="tel:+79829059348" class="header-phone">+7 (982) 905-93-48</a>
   </div></header>
 
@@ -115,7 +119,7 @@
         <h3>Толщина мокрой плёнки (мкм)</h3>
         <div class="calc-en">Wet Film Thickness (WFT)</div>
         <label>DFT, мкм</label><input type="number" id="wft_dft" step="any" min="0" placeholder="120">
-        <label>VS, %</label><input type="number" id="wft_vs" step="any" min="0.1" max="100" placeholder="55">
+        <label for="wft_vs">VS, %</label><input type="number" id="wft_vs" step="any" min="0.1" max="100" placeholder="55">
         <div class="calc-result" id="wft_out">— <span>мкм</span></div>
         <p class="calc-note-sm">WFT = DFT × 100 / VS</p>
       </div>
@@ -124,7 +128,7 @@
         <h3>Толщина сухой плёнки (мкм)</h3>
         <div class="calc-en">Dry Film Thickness (DFT)</div>
         <label>WFT, мкм</label><input type="number" id="dft_wft" step="any" min="0" placeholder="220">
-        <label>VS, %</label><input type="number" id="dft_vs" step="any" min="0.1" max="100" placeholder="55">
+        <label for="dft_vs">VS, %</label><input type="number" id="dft_vs" step="any" min="0.1" max="100" placeholder="55">
         <div class="calc-result" id="dft_out">— <span>мкм</span></div>
         <p class="calc-note-sm">DFT = WFT × VS / 100</p>
       </div>
@@ -141,7 +145,7 @@
       <div class="calc-card">
         <h3>Теоретическая кроющая способность (м²/кг)</h3>
         <div class="calc-en">Theoretical coverage</div>
-        <label>VS, %</label><input type="number" id="cov_vs" step="any" min="0.1" max="100" placeholder="55">
+        <label for="cov_vs">VS, %</label><input type="number" id="cov_vs" step="any" min="0.1" max="100" placeholder="55">
         <label>DFT, мкм</label><input type="number" id="cov_dft" step="any" min="0.1" placeholder="120">
         <label>Плотность, кг/л</label><input type="number" id="cov_rho" step="any" min="0.1" placeholder="1.4">
         <div class="calc-result" id="cov_out">— <span>м²/кг</span></div>
@@ -152,7 +156,7 @@
         <h3>Теоретический расход без потерь (кг/м²)</h3>
         <div class="calc-en">Theoretical consumption</div>
         <label>DFT, мкм</label><input type="number" id="th_dft" step="any" min="0.1" placeholder="120">
-        <label>VS, %</label><input type="number" id="th_vs" step="any" min="0.1" max="100" placeholder="55">
+        <label for="th_vs">VS, %</label><input type="number" id="th_vs" step="any" min="0.1" max="100" placeholder="55">
         <label>Плотность, кг/л</label><input type="number" id="th_rho" step="any" min="0.1" placeholder="1.4">
         <div class="calc-result" id="th_out">— <span>кг/м²</span></div>
         <p class="calc-note-sm">кг/м² = DFT × плотность / (VS × 10)</p>
@@ -162,9 +166,9 @@
         <h3>Практический расход с потерями (кг/м²)</h3>
         <div class="calc-en">Practical consumption with losses</div>
         <label>DFT, мкм</label><input type="number" id="pr_dft" step="any" min="0.1" placeholder="120">
-        <label>VS, %</label><input type="number" id="pr_vs" step="any" min="0.1" max="100" placeholder="55">
+        <label for="pr_vs">VS, %</label><input type="number" id="pr_vs" step="any" min="0.1" max="100" placeholder="55">
         <label>Плотность, кг/л</label><input type="number" id="pr_rho" step="any" min="0.1" placeholder="1.4">
-        <label>Потери, %</label><input type="number" id="pr_loss" step="any" min="0" max="99" placeholder="30">
+        <label for="pr_loss">Потери, %</label><input type="number" id="pr_loss" step="any" min="0" max="99" placeholder="30">
         <div class="calc-result" id="pr_out">— <span>кг/м²</span></div>
         <p class="calc-note-sm">K_потерь = 100 / (100 − потери%). Практический = теоретический × K</p>
       </div>
@@ -173,7 +177,7 @@
         <h3>Мёртвый объём / расход на Rz</h3>
         <div class="calc-en">Dead volume (roughness Rz)</div>
         <label>Rz, мкм</label><input type="number" id="rz_val" step="any" min="0" placeholder="50">
-        <label>VS, %</label><input type="number" id="rz_vs" step="any" min="0.1" max="100" placeholder="55">
+        <label for="rz_vs">VS, %</label><input type="number" id="rz_vs" step="any" min="0.1" max="100" placeholder="55">
         <label>Плотность, кг/л</label><input type="number" id="rz_rho" step="any" min="0.1" placeholder="1.4">
         <div class="calc-result" id="rz_out">— <span>кг/м²</span></div>
         <p class="calc-note-sm">Расход ≈ (Rz × плотность × 0,8) / (10 × VS)</p>
@@ -218,7 +222,7 @@
   </div></section>
 
   <footer class="footer"></footer>
-  <script src="js/nav.js"></script>
+  <script src="js/nav.js?v=20261205-shared-header"></script>
   <script src="js/ptm-mini-geometry.js?v=4" defer></script>
   <script src="js/ptm-mini.js?v=6" defer></script>
   <script>
@@ -230,13 +234,36 @@
       var s=(Math.abs(value)>=100||Math.abs(value)<0.01)?value.toPrecision(4):(Math.round(value*1000)/1000).toString();
       el.innerHTML=s+' <span>'+unit+'</span>';
     }
-    function calcWft(){var d=num('wft_dft'),v=num('wft_vs');if(d===null||v===null||v<=0)return setOut('wft_out',null,'мкм');setOut('wft_out',d*100/v,'мкм')}
-    function calcDft(){var w=num('dft_wft'),v=num('dft_vs');if(w===null||v===null)return setOut('dft_out',null,'мкм');setOut('dft_out',w*v/100,'мкм')}
+    function attachPercentErrors(){
+      document.querySelectorAll('.calc-card input[id$="_vs"], #pr_loss').forEach(function(input){
+        var error=document.createElement('span');
+        error.className='calc-field-error';
+        error.id=input.id+'_error';
+        error.setAttribute('aria-live','polite');
+        error.setAttribute('aria-atomic','true');
+        input.insertAdjacentElement('afterend',error);
+        input.setAttribute('aria-describedby',error.id);
+      });
+    }
+    function validatePercent(id){
+      var input=document.getElementById(id), error=document.getElementById(id+'_error');
+      if(!input||!error)return false;
+      var value=num(id), message='';
+      if(value!==null && id==='pr_loss' && (value<0||value>99)) message='Потери должны быть в диапазоне от 0 до 99 %.';
+      if(value!==null && id!=='pr_loss' && (value<0.1||value>100)) message='Сухой остаток должен быть в диапазоне от 0,1 до 100 %.';
+      error.textContent=message;
+      input.setAttribute('aria-invalid',message?'true':'false');
+      if(!message)input.removeAttribute('aria-invalid');
+      return !!message;
+    }
+    attachPercentErrors();
+    function calcWft(){var d=num('wft_dft'),v=num('wft_vs');if(validatePercent('wft_vs')||d===null||v===null||v<=0)return setOut('wft_out',null,'мкм');setOut('wft_out',d*100/v,'мкм')}
+    function calcDft(){var w=num('dft_wft'),v=num('dft_vs');if(validatePercent('dft_vs')||w===null||v===null)return setOut('dft_out',null,'мкм');setOut('dft_out',w*v/100,'мкм')}
     function calcVs(){var d=num('vs_dft'),w=num('vs_wft');if(d===null||w===null||w<=0)return setOut('vs_out',null,'%');setOut('vs_out',d/w*100,'%')}
-    function calcCov(){var v=num('cov_vs'),d=num('cov_dft'),r=num('cov_rho');if(v===null||d===null||r===null||d<=0||r<=0)return setOut('cov_out',null,'м²/кг');setOut('cov_out',v*10/(d*r),'м²/кг')}
-    function calcTh(){var d=num('th_dft'),v=num('th_vs'),r=num('th_rho');if(d===null||v===null||r===null||v<=0)return setOut('th_out',null,'кг/м²');setOut('th_out',d*r/(v*10),'кг/м²')}
-    function calcPr(){var d=num('pr_dft'),v=num('pr_vs'),r=num('pr_rho'),l=num('pr_loss');if(d===null||v===null||r===null||v<=0)return setOut('pr_out',null,'кг/м²');if(l===null)l=0;if(l>=100)return setOut('pr_out',null,'кг/м²');var k=100/(100-l);setOut('pr_out',d*r/(v*10)*k,'кг/м²')}
-    function calcRz(){var z=num('rz_val'),v=num('rz_vs'),r=num('rz_rho');if(z===null||v===null||r===null||v<=0)return setOut('rz_out',null,'кг/м²');setOut('rz_out',(z*r*0.8)/(10*v),'кг/м²')}
+    function calcCov(){var v=num('cov_vs'),d=num('cov_dft'),r=num('cov_rho');if(validatePercent('cov_vs')||v===null||d===null||r===null||d<=0||r<=0)return setOut('cov_out',null,'м²/кг');setOut('cov_out',v*10/(d*r),'м²/кг')}
+    function calcTh(){var d=num('th_dft'),v=num('th_vs'),r=num('th_rho');if(validatePercent('th_vs')||d===null||v===null||r===null||v<=0)return setOut('th_out',null,'кг/м²');setOut('th_out',d*r/(v*10),'кг/м²')}
+    function calcPr(){var d=num('pr_dft'),v=num('pr_vs'),r=num('pr_rho'),l=num('pr_loss');if(validatePercent('pr_vs')||validatePercent('pr_loss')||d===null||v===null||r===null||v<=0)return setOut('pr_out',null,'кг/м²');if(l===null)l=0;var k=100/(100-l);setOut('pr_out',d*r/(v*10)*k,'кг/м²')}
+    function calcRz(){var z=num('rz_val'),v=num('rz_vs'),r=num('rz_rho');if(validatePercent('rz_vs')||z===null||v===null||r===null||v<=0)return setOut('rz_out',null,'кг/м²');setOut('rz_out',(z*r*0.8)/(10*v),'кг/м²')}
     function calcDp(){var t=num('dp_t'),rh=num('dp_rh');if(t===null||rh===null||rh<=0||rh>100)return setOut('dp_out',null,'°C');var a=17.625,b=243.04,alpha=Math.log(rh/100)+(a*t)/(b+t);setOut('dp_out',(b*alpha)/(a-alpha),'°C')}
     var map=[['wft_dft','wft_vs',calcWft],['dft_wft','dft_vs',calcDft],['vs_dft','vs_wft',calcVs],['cov_vs','cov_dft','cov_rho',calcCov],['th_dft','th_vs','th_rho',calcTh],['pr_dft','pr_vs','pr_rho','pr_loss',calcPr],['rz_val','rz_vs','rz_rho',calcRz],['dp_t','dp_rh',calcDp]];
     map.forEach(function(row){var fn=row[row.length-1];for(var i=0;i<row.length-1;i++){var el=document.getElementById(row[i]);if(el){el.addEventListener('input',fn);el.addEventListener('change',fn)}}});

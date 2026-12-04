@@ -7,14 +7,17 @@ base = sys.argv[1].rstrip("/")
 pages = {
     "/": [".products-grid", ".header-inner", ".hero-lead", ".faq-list"],
     "/blank/": [".products-grid"],
-    "/blank/universal.html": [".table-wrap", ".product-content .container"],
+    "/blank/universal.html": [".table-wrap", ".product-content .container", ".product-content .container > p"],
+    "/blank/sistemy-pokrytiy.html": [".table-wrap", ".product-content .container"],
+    "/veksa/ep-21.html": [".table-wrap", ".product-content .container"],
+    "/veksa/": [".about-text", ".section-title"],
     "/kalkulyatory.html": [".ptm-mini", ".calc-grid", ".calc-tools-container"],
     "/ptm/": [".header-inner"],
 }
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("PTM_CHROMIUM"), args=["--no-sandbox"])
-    for width in (320, 390, 607, 608, 639, 640, 649, 650, 768, 1023, 1024, 1440):
+    for width in (320, 390, 607, 608, 639, 640, 649, 650, 667, 768, 900, 901, 980, 981, 1023, 1024, 1440):
         page = browser.new_page(viewport={"width": width, "height": 900})
         page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base + "/") else route.abort())
         for path, selectors in pages.items():
@@ -39,8 +42,15 @@ with sync_playwright() as pw:
                     assert layout[".hero-lead"]["left"] == 16
             elif path == "/blank/universal.html":
                 if width <= 639:
-                    assert layout[".table-wrap"]["left"] == 12
+                    assert layout[".table-wrap"]["left"] == 16
                     assert layout[".product-content .container"]["padding"] == "16px"
+                    assert layout[".product-content .container > p"]["width"] <= 288
+            elif path == "/blank/sistemy-pokrytiy.html":
+                assert page.locator(".table-wrap").get_attribute("tabindex") == "0"
+                assert page.locator(".table-wrap").get_attribute("role") == "region"
+            elif path == "/veksa/":
+                if width <= 768:
+                    assert page.locator(".about-text").evaluate("el => getComputedStyle(el).textAlign") == "left"
             elif path == "/kalkulyatory.html":
                 if width <= 639:
                     assert layout[".ptm-mini"]["left"] == 12 and layout[".calc-grid"]["left"] == 12
