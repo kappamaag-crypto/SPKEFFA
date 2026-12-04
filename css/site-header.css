@@ -68,6 +68,13 @@
 }
 .nav a:hover { color: var(--color-accent); }
 .nav-group { display: contents; }
+.nav a[data-nav-key="about"] { order: 1; }
+.nav a[data-nav-key="blank"] { order: 2; }
+.nav a[data-nav-key="fire"] { order: 3; }
+.nav a[data-nav-key="veksa"] { order: 4; }
+.nav a[data-nav-key="calculators"] { order: 5; }
+.nav a[data-nav-key="estimate"] { order: 6; }
+.nav a[data-nav-key="contacts"] { order: 7; }
 .nav-group-title { display: none; }
 .nav a[aria-current="page"] {
   color: var(--color-primary);
