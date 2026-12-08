@@ -1,0 +1,42 @@
+.email-fallback {
+  margin-top: 12px;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+}
+
+.email-fallback--hero {
+  color: #fff;
+  text-align: center;
+}
+
+.email-fallback__row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 12px;
+}
+
+.email-fallback--hero .email-fallback__row {
+  justify-content: center;
+}
+
+.email-fallback [data-email-address] {
+  font-weight: 600;
+  user-select: all;
+}
+
+.email-fallback__copy {
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.email-fallback__status {
+  line-height: 1.4;
+}
