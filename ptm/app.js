@@ -812,7 +812,7 @@ function makeXlsxFile(){
  const combined=new Map(layerCols.map(c=>[c.name,{theory:layerTotals.get(c.name).theory+layerTotals.get(c.name).metal}]));
  rows.push(makeTotalsRow('Итого с учетом метизов / наплавляемого металла ('+summaryPercents('unaccounted')+')',7,totalArea+metalArea,combined,0,false,'withMetiz'));
  const metalRow=rows.length;merge.push('A'+metalRow+':E'+metalRow);
-  rows.push(makeTotalsRow('Итого с учетом технологических потерь при нанесении ('+summaryPercents('loss')+')'+(isVsn?' и групп сложности м/к':''),6,0,combined,0,false,'withLoss'));
+  rows.push(makeTotalsRow('\u0418\u0442\u043e\u0433\u043e\u0020\u0441\u0020\u0443\u0447\u0435\u0442\u043e\u043c\u0020\u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0445\u0020\u043f\u043e\u0442\u0435\u0440\u044c\u0020\u043f\u0440\u0438\u0020\u043d\u0430\u043d\u0435\u0441\u0435\u043d\u0438\u0438 ('+summaryPercents('loss')+')'+(isVsn?'\u0020\u0438\u0020\u0433\u0440\u0443\u043f\u043f\u0020\u0441\u043b\u043e\u0436\u043d\u043e\u0441\u0442\u0438\u0020\u043c\u002f\u043a':''),6,0,combined,0,false,'withLoss'));
  const combinedRow=rows.length;merge.push('A'+combinedRow+':E'+combinedRow);
  const totalPractical=[...groupTotals.values()].reduce((n,g)=>n+g.practical,0);
    const summaryGroupRows=isVsn?[1,2,3].map(group=>{
