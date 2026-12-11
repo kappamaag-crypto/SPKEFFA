@@ -812,7 +812,7 @@ function makeXlsxFile(){
  const combined=new Map(layerCols.map(c=>[c.name,{theory:layerTotals.get(c.name).theory+layerTotals.get(c.name).metal}]));
  rows.push(makeTotalsRow('Итого с учетом метизов / наплавляемого металла ('+summaryPercents('unaccounted')+')',7,totalArea+metalArea,combined,0,false,'withMetiz'));
  const metalRow=rows.length;merge.push('A'+metalRow+':E'+metalRow);
-  rows.push(makeTotalsRow('Итого с учётом технологических потерь при нанесении (заданный %)'+(isVsn?' и групп сложности м/к':'')+' ('+summaryPercents('loss')+')',6,0,combined,0,false,'withLoss'));
+  rows.push(makeTotalsRow('Итого с учетом технологических потерь при нанесении (заданный %)'+(isVsn?' и групп сложности м/к':'')+' ('+summaryPercents('loss')+')',6,0,combined,0,false,'withLoss'));
  const combinedRow=rows.length;merge.push('A'+combinedRow+':E'+combinedRow);
  const totalPractical=[...groupTotals.values()].reduce((n,g)=>n+g.practical,0);
    const summaryGroupRows=isVsn?[1,2,3].map(group=>{
